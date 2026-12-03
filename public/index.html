@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Monkey Arena</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="app">
+    <header><div class="logo">🐒 MONKEY <span>ARENA</span></div><div class="tag">BETA • 3D PARTY SHOOTER</div></header>
+    <main>
+      <section id="home" class="panel">
+        <div class="hero">
+          <div>
+            <p class="eyebrow">A ARENA É SUA</p>
+            <h1>Macacos.<br><span>Equipes.</span><br>Caos.</h1>
+            <p class="sub">Monte seu visual, chame a tropa e entre na disputa de tinta!</p>
+          </div>
+          <div class="preview-wrap"><canvas id="preview"></canvas><div class="preview-label">SEU MACACO</div></div>
+        </div>
+        <div class="form-grid">
+          <label>Seu nome<input id="playerName" maxlength="16" value="Macaco"></label>
+          <label>Código da sala<input id="roomCode" maxlength="5" placeholder="ABCDE" autocomplete="off"></label>
+          <button id="createBtn" class="primary">CRIAR SALA</button>
+          <button id="joinBtn" class="secondary">ENTRAR NA SALA</button>
+        </div>
+        <details class="customizer" open>
+          <summary>🎨 PERSONALIZAR MACACO</summary>
+          <div class="custom-grid">
+            <label>Pelagem<select id="fur"><option value="#9b6845">Marrom clássico</option><option value="#4d342b">Chocolate</option><option value="#d5a45c">Dourado</option><option value="#777777">Cinza</option><option value="#e7e0d5">Creme</option><option value="#b96f54">Caramelo</option></select></label>
+            <label>Roupa<select id="shirt"><option value="#3979dc">Azul arena</option><option value="#e34b4b">Vermelho</option><option value="#222222">Preto</option><option value="#e5bd36">Amarelo banana</option><option value="#4ba36b">Verde</option><option value="#9a63c7">Roxo</option><option value="#e8e8e8">Branco</option></select></label>
+            <label>Acessório<select id="accessory"><option value="none">Nenhum</option><option value="cap">Boné</option><option value="helmet">Capacete</option><option value="glasses">Óculos</option><option value="bandana">Bandana</option><option value="crown">Coroa</option></select></label>
+            <label>Skin completa<select id="set"><option value="none">Montar do meu jeito</option><option value="banana">Banana Master 🍌</option><option value="pirate">Pirata 🏴‍☠️</option><option value="space">Macaco espacial 🚀</option><option value="king">Rei da selva 👑</option></select></label>
+          </div>
+        </details>
+        <p id="notice" class="notice">Escolha seu visual e crie uma sala para começar.</p>
+      </section>
+
+      <section id="room" class="panel hidden">
+        <div class="room-head"><div><p class="eyebrow">SALA PRIVADA</p><h2>Código: <strong id="codeLabel">-----</strong></h2></div><button id="copyBtn" class="secondary small">COPIAR CÓDIGO</button></div>
+        <div class="teams">
+          <div class="team blue"><h3>🔵 EQUIPE AZUL</h3><div id="blueList" class="player-list"></div></div>
+          <div class="team red"><h3>🔴 EQUIPE VERMELHA</h3><div id="redList" class="player-list"></div></div>
+        </div>
+        <div class="room-actions"><span id="countLabel">0/10 jogadores</span><button id="startBtn" class="primary">INICIAR PARTIDA</button></div>
+        <p id="roomNotice" class="notice">Aguardando a galera...</p>
+      </section>
+
+      <section id="game" class="game hidden">
+        <div class="hud"><div class="score blue-score">AZUL <b id="blueScore">0</b></div><div class="timer" id="timer">03:00</div><div class="score red-score">VERMELHO <b id="redScore">0</b></div></div>
+        <div class="game-wrap"><canvas id="gameCanvas"></canvas><div class="crosshair">+</div><div class="help">WASD mover • Mouse olhar • Clique para lançar tinta • Enter chat</div><div id="feed" class="feed"></div></div>
+        <div class="game-bottom"><span id="teamLabel">SUA EQUIPE</span><span>Esfera de tinta • modo arcade</span><button id="leaveBtn" class="secondary small">SAIR</button></div>
+        <div id="chatBox" class="chat hidden"><div id="chatMessages"></div><input id="chatInput" maxlength="120" placeholder="Manda a call... e aperta Enter"></div>
+      </section>
+    </main>
+    <footer>MONKEY ARENA • Protótipo multiplayer • Feito para jogar com amigos</footer>
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/game.js"></script>
+</body>
+</html>
